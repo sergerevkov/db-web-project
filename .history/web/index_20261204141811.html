@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+  <body>
+    <main>
+      Hello
+      <p id="test"></p>
+    </main>
+    <script>
+      fetch("http://localhost:5000/api/Author/AuthorId/103")
+        .then((response) => response.json())
+        .then((data) => {
+          document.getElementById("test").innerText = data.value[0].AuthorName;
+        });
+    </script>
+  </body>
+</html>
