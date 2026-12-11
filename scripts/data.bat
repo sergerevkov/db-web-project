@@ -58,7 +58,7 @@ if errorlevel 1 (
 echo Running database seeding scripts on %DB_SERVER% ...
 for %%f in (..\db\data\*.sql) do (
   echo   running %%f
-  sqlcmd -S "%DB_SERVER%" -E -b -i "%%f"
+  sqlcmd -C -S "%DB_SERVER%" -E -b -i "%%f"
   if errorlevel 1 (
     echo.
     echo Failed on %%f. Check DB_SERVER in config\.env, or run the scripts in SSMS instead.
